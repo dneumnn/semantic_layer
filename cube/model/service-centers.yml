@@ -1,0 +1,26 @@
+cubes:
+  - name: ServiceCenters
+    sql: >
+      SELECT * FROM read_parquet('s3://silver/dim_service_centers.parquet')
+
+    measures:
+      - name: count
+        type: count
+
+    dimensions:
+      - name: center_id
+        sql: center_id
+        type: string
+        primary_key: true
+
+      - name: center_name
+        sql: center_name
+        type: string
+
+      - name: country_code
+        sql: country_code
+        type: string
+
+      - name: region
+        sql: region
+        type: string

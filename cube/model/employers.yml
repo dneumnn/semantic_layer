@@ -1,0 +1,27 @@
+cubes:
+  - name: Employers
+    sql: >
+      SELECT * FROM read_parquet('s3://silver/dim_employers.parquet')
+
+    joins:
+      - name: ServiceCenters
+        relationship: many_to_one
+        sql: "{CUBE}.service_center_id = {ServiceCenters}.center_id"
+
+    measures:
+      - name: count
+        type: count
+
+    dimensions:
+      - name: employer_id
+        sql: employer_id
+        type: string
+        primary_key: true
+
+      - name: full_name
+        sql: full_name
+        type: string
+
+      - name: hire_date
+        sql: hire_date
+        type: time

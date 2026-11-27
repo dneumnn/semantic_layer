@@ -1,0 +1,39 @@
+cubes:
+  - name: Orders
+    sql: >
+      SELECT * FROM read_parquet('s3://silver/fact_orders.parquet')
+
+    joins:
+      - name: Products
+        relationship: many_to_one
+        sql: "{CUBE}.product_id = {Products}.product_id"
+
+      - name: Employers
+        relationship: many_to_one
+        sql: "{CUBE}.employer_id = {Employers}.employer_id"
+
+    measures:
+      - name: count
+        type: count
+
+      - name: total_revenue
+        sql: total_amount_eur
+        type: sum
+
+      - name: total_quantity
+        sql: quantity
+        type: sum
+
+    dimensions:
+      - name: order_id
+        sql: order_id
+        type: string
+        primary_key: true
+
+      - name: status
+        sql: status
+        type: string
+
+      - name: order_timestamp
+        sql: order_timestamp
+        type: time

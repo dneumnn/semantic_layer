@@ -1,0 +1,26 @@
+cubes:
+  - name: Products
+    sql: >
+      SELECT * FROM read_parquet('s3://silver/dim_products.parquet')
+
+    measures:
+      - name: count
+        type: count
+
+    dimensions:
+      - name: product_id
+        sql: product_id
+        type: string
+        primary_key: true
+
+      - name: product_name
+        sql: product_name
+        type: string
+
+      - name: category
+        sql: category
+        type: string
+
+      - name: unit_price_eur
+        sql: unit_price_eur
+        type: number

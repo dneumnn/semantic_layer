@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semantic Layer Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Semantic Layer <span class="muted">· Agent Demo</span></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="catalog" role="tab">Meta-Katalog</button>
+      <button class="tab" data-view="chat" role="tab">Chat</button>
+    </nav>
+    <div id="health" class="health" title="Status von Agent, Cube und LLM"></div>
+  </header>
+
+  <!-- ============ Meta-Katalog ============ -->
+  <main id="view-catalog" class="view active">
+    <aside class="sidebar">
+      <input id="catalog-search" type="search" placeholder="Suche: Cube, Measure, Dimension …" autocomplete="off">
+      <div id="cube-list" class="cube-list"></div>
+      <div class="sidebar-actions">
+        <button id="catalog-refresh" class="btn ghost">Neu laden</button>
+        <button id="catalog-prompt" class="btn ghost">LLM-Sicht</button>
+        <button id="catalog-raw" class="btn ghost">JSON</button>
+      </div>
+    </aside>
+    <section id="catalog-detail" class="detail"></section>
+  </main>
+
+  <!-- ============ Chat ============ -->
+  <main id="view-chat" class="view">
+    <div class="chat">
+      <div id="messages" class="messages">
+        <div class="empty">
+          <h2>Frag die Daten</h2>
+          <p>Die Frage wird vom Agenten in eine Cube-Query übersetzt und über den Semantic Layer ausgeführt.</p>
+          <div class="examples">
+            <button class="example">Welcher Umsatz wurde pro Region mit abgeschlossenen Bestellungen erzielt?</button>
+            <button class="example">Top 5 Produkte nach verkaufter Menge</button>
+            <button class="example">Wie viele Bestellungen gab es pro Monat?</button>
+          </div>
+        </div>
+      </div>
+      <form id="chat-form" class="composer">
+        <select id="model" title="LLM-Modell"></select>
+        <textarea id="question" rows="1" placeholder="Frage in natürlicher Sprache …" required></textarea>
+        <button id="send" class="btn primary" type="submit">Senden</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
